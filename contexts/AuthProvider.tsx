@@ -6,7 +6,7 @@ interface AuthProviderProps {
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  const [user, setUser] = useState<{email: string, name: string}| null>(null);
+  const [user, setUser] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true); // Vital para UX!
 
   // Simula verificação de login ao abrir o app
@@ -14,7 +14,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setTimeout(() => setIsLoading(false), 2000); 
   }, []);
 
-  const login = (email: string) => setUser({ email, name: "Allan Silva" });
+  const login = (name: string) => setUser(name);
   const logout = () => setUser(null);
 
   return (

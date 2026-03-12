@@ -1,3 +1,10 @@
-import { createContext } from "react";
+import { createContext, useContext, useState } from "react";
 
-export const AuthContext = createContext({});
+type AuthContextType = {
+    user: string | null
+    login: (name: string) => void
+    logout: () => void
+    isLoading: boolean
+}
+
+export const AuthContext = createContext<AuthContextType | undefined>(undefined);

@@ -1,22 +1,23 @@
-
-
 import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "expo-router";
-import { Button, Text, View } from "react-native";
+import { useState } from "react";
+import { Button, Text, TextInput, View } from "react-native";
 
 export default function Login() {
-  const { Login } = useAuth();
+  const { login } = useAuth();
   const router = useRouter();
+  const [name, setName] = useState("")
 
   function handleLogin() {
-    Login("allan@email.com");
-    router.replace("/(tabs)"); // Substitui a rota para não voltar ao login
+    login(name);
+    router.replace("/(tabs)");
   }
 
   return (
-
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>Bem-vindo</Text>
+      <Text>Qual seu nome</Text>
+      <TextInput 
+        value={name} onChangeText={setName} style={{borderWidth: 1, padding: 8, marginVertical: 10, width: 200}}/>
       <Button title="Entrar no Sistema" onPress={handleLogin} />
     </View>
   );
